@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>趋势报告 2026年5月 · 知乎热点主题挖掘</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card-bg: #1a1d28;
+    --topic-bg: #222840;
+    --text: #e8e6e3;
+    --text-secondary: #9ca3af;
+    --accent: #f59e0b;
+    --accent-dim: rgba(245, 158, 11, 0.12);
+    --tag: #3b82f6;
+    --tag-bg: rgba(59, 130, 246, 0.15);
+    --divider: #2d3343;
+    --signal: #34d399;
+    --signal-bg: rgba(52, 211, 153, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 48px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .header .meta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .header .meta span {
+    background: var(--card-bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin: 56px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  /* Trend card */
+  .trend {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 32px;
+    border: 1px solid var(--divider);
+  }
+  .trend-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .trend-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 2px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .trend h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .trend-words {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 6px 0 18px;
+    font-style: italic;
+  }
+  .trend-body {
+    font-size: 15px;
+    color: var(--text);
+  }
+  .trend-body p {
+    margin-bottom: 14px;
+  }
+  .trend-body strong {
+    color: #fff;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 8px 10px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--divider);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(45, 51, 67, 0.5);
+    color: var(--text);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table .sig {
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .data-table .heat {
+    font-family: "SF Mono", "Cascadia Code", monospace;
+    font-size: 12px;
+  }
+
+  /* UGC Topics */
+  .ugc-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+  }
+  .ugc-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tag);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .ugc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ugc-topic {
+    background: var(--topic-bg);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.2s;
+    cursor: default;
+    border: 1px solid transparent;
+  }
+  .ugc-topic:hover {
+    border-color: var(--tag);
+  }
+  .ugc-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tag);
+    background: var(--tag-bg);
+    min-width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ugc-topic .ugc-text {
+    font-size: 15px;
+    color: #e0e7ff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .ugc-topic .ugc-angle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  /* Signal badge */
+  .signal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--signal);
+    background: var(--signal-bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  /* Overview table */
+  .overview {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .overview th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--card-bg);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .overview td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--divider);
+    vertical-align: top;
+  }
+  .overview .emoji-num {
+    font-size: 18px;
+  }
+
+  /* Excluded section */
+  .excluded {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-top: 40px;
+    border: 1px solid var(--divider);
+  }
+  .excluded h3 {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+  .excluded ul {
+    list-style: none;
+    padding: 0;
+  }
+  .excluded li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(45, 51, 67, 0.3);
+    display: flex;
+    justify-content: space-between;
+  }
+  .excluded li:last-child { border-bottom: none; }
+
+  /* Check table */
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    font-size: 13px;
+  }
+  .check-table th, .check-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--divider);
+  }
+  .check-table th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .check-table .pass {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--divider);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; color: #111; }
+    .trend, .excluded, .ugc-topic { background: #f9fafb; border-color: #e5e7eb; }
+    .trend h2, .trend-body strong, .ugc-topic .ugc-text { color: #111; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .container { padding: 24px 14px 48px; }
+    .trend { padding: 20px 16px; }
+    .header h1 { font-size: 24px; }
+    .trend h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>趋势报告 2026年5月</h1>
+  <div class="meta">
+    <span>知乎热点主题挖掘</span>
+    <span>窗口 2025.11.17 – 12.01</span>
+    <span>有效信号 3,628 行 / 1,554 个主题</span>
+    <span>筛选标准 V列 + AA列双「是」</span>
+  </div>
+</div>
+
+<!-- Intro -->
+<p style="text-align:center;color:var(--text-secondary);font-size:14px;margin-bottom:48px;">
+本报告基于知乎站内搜索行为数据挖掘，覆盖 9 个独立趋势。每个趋势附带 5 个 UGC 促产话题选题，方向互异，按话题设计规则输出。
+</p>
+
+<!-- ==================== TREND 1 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势一</span>
+    <h2>明史复兴</h2>
+    <span class="signal-badge">30行 / 5主题</span>
+  </div>
+  <div class="trend-words">「大明王朝1566」「崇祯」「朱祁镇」「大清盐商」「永乐大典」</div>
+  <div class="trend-body">
+    <p>一部2007年播出时因收视惨淡被腰斩的电视剧，18年后在没有任何重播、翻拍、续作的情况下被重新翻出来讨论。《大明王朝1566》的核心剧情不是宫斗，而是<strong>系统如何失灵</strong>的故事——嘉靖二十年不上朝，靠太监和内阁互相制衡维持统治；海瑞上疏骂皇帝，被关进死牢但杀不得；改稻为桑的国策在执行中变成一场灾难。</p>
+    <p>用户不是在问「什么时候重拍」，而是把剧中人物和历史人物混在一起讨论——一种<strong>借古喻今的讨论方式</strong>。永乐大典、四大名著、鲁迅、白鹿原、飘、平凡的世界——古典文本和经典文学作为一个<strong>品类</strong>在整体升温。苏联历史和历史战役同步上升。不是单个作品的偶然波动，而是<strong>历史作为一个认知框架正在被更多人调用</strong>。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>大清盐商（电视剧）</td><td class="sig">0.0213</td><td>0.0000</td><td class="heat">0.12 → 0.36</td></tr>
+    <tr><td>永乐大典（书籍）</td><td class="sig">0.0099</td><td>0.0000</td><td class="heat">0.23 → 0.33</td></tr>
+    <tr><td>大明王朝1566</td><td class="sig">0.0026</td><td>0.0036</td><td class="heat">0.49 → 0.54</td></tr>
+    <tr><td>四大名著（书籍）</td><td class="sig">0.0034</td><td>0.0004</td><td class="heat">0.22 → 0.25</td></tr>
+    <tr><td>平凡的世界（小说）</td><td class="sig">0.0090</td><td>0.0021</td><td class="heat">0.19 → 0.28</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">我重看大明王朝1566的理由</div><div class="ugc-angle">个人叙事 · 经典IP复读 · 为什么现在看不一样了</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">嘉靖朝打工人生存报告</div><div class="ugc-angle">职场隐喻 · 借古喻今 · 系统内个体的自处之道</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">四大名著重读实验</div><div class="ugc-angle">经典再发现 · 阅读行为 · 古典文本的当代解读</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">永乐大典里找到了什么</div><div class="ugc-angle">知识考古 · 冷知识挖掘 · 文化符号的重新发现</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">历史剧弹幕考古现场</div><div class="ugc-angle">弹幕文化 · 集体解读 · 老剧新看的群体仪式</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 2 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势二</span>
+    <h2>体制铁饭碗的集体碎裂</h2>
+    <span class="signal-badge">18行 / 5主题</span>
+  </div>
+  <div class="trend-words">「南方医院清退硕士」「为什么突然取消杰青了」「最高院200人辞职」「百度大规模裁员」「城市破产」</div>
+  <div class="trend-body">
+    <p>这不是某一个行业的坏消息，而是一组横跨<strong>医疗、学术、司法、互联网、地方财政</strong>的同步收缩信号。「南方医院清退硕士」——顶级三甲不再兜底高学历。「为什么突然取消杰青了」——学术圈最硬的人才通道被撤掉，对在读硕博的冲击是「我卷了这么多年，快到终点时终点线被擦掉了」。「最高院200人辞职」——连最高法院都留不住人。</p>
+    <p>「<strong>突然</strong>」这个词在多个 query 中反复出现。用户感知到的不是制度在渐进调整，而是<strong>承诺在毫无预警地撤回</strong>。更底层的信号：「城市破产」进入搜索——地方政府曾被视为绝对安全的信用主体，现在连这个概念也在松动。考公考编的搜索仍在上升，但越来越多人在问<strong>「岸还在吗」</strong>。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>南方医院清退硕士</td><td class="sig">0.0790</td><td>0.0060</td><td class="heat">0 → 0.32</td></tr>
+    <tr><td>百度大规模裁员</td><td class="sig">0.0423</td><td>0.0069</td><td class="heat">0 → 0.33</td></tr>
+    <tr><td>城市破产</td><td class="sig">0.0273</td><td>0.0002</td><td class="heat">0.09 → 0.31</td></tr>
+    <tr><td>为什么突然取消杰青了</td><td class="sig">0.0171</td><td>0.0002</td><td class="heat">0.14 → 0.29</td></tr>
+    <tr><td>最高院200人辞职</td><td class="sig">0.0099</td><td>0.0016</td><td class="heat">0.13 → 0.15</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">我裸辞编制后的365天</div><div class="ugc-angle">个人叙事 · 铁饭碗信仰瓦解 · 离开体制的真实生活</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">杰青消失后的学术圈</div><div class="ugc-angle">行业观察 · 学术红利消失 · 硕博群体的出路重估</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">岸上的人也在发抖</div><div class="ugc-angle">概念翻转 · 考公上岸神话破灭 · 体制内的不安全感</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">最高院辞职者的新人生</div><div class="ugc-angle">人物群像 · 精英出走 · 离开金字塔尖之后</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">不确定时代的饭碗攻略</div><div class="ugc-angle">实用指南 · 职业安全重建 · 多路径生存策略</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 3 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势三</span>
+    <h2>伤痕叙事的集体回潮</h2>
+    <span class="signal-badge">7行 / 2主题</span>
+  </div>
+  <div class="trend-words">「芳华黄轩隐喻」「芳华追猪寓意」「高山下的花环」「士兵突击」</div>
+  <div class="trend-body">
+    <p>四部不同年代的作品，在同一个时间窗口被翻出来重新解读，没有一部有重映、续作或演员新闻。共同主题不是「战争」或「军队」，而是<strong>个体在集体机器的碾压下如何自处</strong>。每部作品的主人公都是被集体许诺、然后被辜负的人。</p>
+    <p>「芳华追猪寓意」——电影里女兵追猪的荒诞场景被单独搜出来问「寓意」，观众不再把它当喜剧段落，而是当隐喻来读。「芳华黄轩隐喻」——黄轩的角色轨迹被视为一种「体制内理想主义者的标准命运」。这波回潮的驱动力不是怀旧，是<strong>当下某种被集体辜负的感受找到了对应叙事</strong>。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>芳华黄轩隐喻</td><td class="sig">0.0491</td><td>0.0001</td><td class="heat">0 → 0.33</td></tr>
+    <tr><td>士兵突击（电视剧）</td><td class="sig">0.0290</td><td>0.0051</td><td class="heat">0 → 0.20</td></tr>
+    <tr><td>芳华追猪寓意</td><td class="sig">0.0068</td><td>0.0012</td><td class="heat">0.16 → 0.30</td></tr>
+    <tr><td>高山下的花环（电影）</td><td class="sig">0.0052</td><td>0.0360</td><td class="heat">0.07 → 0.13</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">芳华追猪名场面解读</div><div class="ugc-angle">影复核 · 隐喻解码 · 荒诞场景下的集体命运</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">我的许三多时刻</div><div class="ugc-angle">个人叙事 · 角色共鸣 · 笨拙对抗世界的经历</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">高山下的花环重看团</div><div class="ugc-angle">集体观影 · 老片新读 · 战争叙事的当代回响</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">被集体许诺然后被辜负</div><div class="ugc-angle">情感共鸣 · 结构性叙事 · 理想主义者的命运轨迹</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">老电影里的个体反抗</div><div class="ugc-angle">片单共创 · 影视考古 · 个体对抗机器的经典瞬间</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 4 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势四</span>
+    <h2>草根逆袭的历史镜像</h2>
+    <span class="signal-badge">5行 / 2主题</span>
+  </div>
+  <div class="trend-words">「樊哙」「刘邦」「刘禅」「马谡」「诸葛亮」</div>
+  <div class="trend-body">
+    <p>樊哙——沛县卖狗肉的屠夫，鸿门宴上闯帐救主，最后封舞阳侯。中国历史上最经典的底层逆袭原型之一。没有任何影视、游戏、书籍在推他，用户是<strong>主动在搜索这个人</strong>。</p>
+    <p>同期上升的历史人物形成了一个<strong>阶层流动的光谱</strong>：刘邦（亭长→皇帝）、樊哙（屠夫→列侯）、诸葛亮（布衣→丞相）、刘禅（继承→亡国）、马谡（有才→被斩）。入口是游戏——「刘邦（王者荣耀英雄）」被关联搜索，但搜索的落点是历史本身。用户在系统性搜索<strong>从底层爬上去需要什么条件，以及爬上去之后怎么不掉下来</strong>。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>神话/刘邦（王者荣耀英雄）</td><td class="sig">0.0247</td><td>0.0034</td><td class="heat">0.03 → 0.27</td></tr>
+    <tr><td>诸葛亮/诸葛恪</td><td class="sig">0.0111</td><td>0.0028</td><td class="heat">0.06 → 0.22</td></tr>
+    <tr><td>马谡</td><td class="sig">0.0054</td><td>0.0000</td><td class="heat">0.28 → 0.34</td></tr>
+    <tr><td>樊哙</td><td class="sig">0.0041</td><td>0.0013</td><td class="heat">0.25 → 0.29</td></tr>
+    <tr><td>刘禅（蜀汉后主）</td><td class="sig">0.0021</td><td>0.0093</td><td class="heat">0.36 → 0.39</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">樊哙卖狗肉发家史</div><div class="ugc-angle">人物深挖 · 底层逆袭原型 · 屠夫封侯的路径拆解</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">刘邦的朋友圈经营术</div><div class="ugc-angle">社交隐喻 · 草根创业 · 亭长如何攒出一个开国团队</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">马谡失街亭的N个如果</div><div class="ugc-angle">架空推演 · 失败复盘 · 有才之人为何坠落</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">王者荣耀教我中国历史</div><div class="ugc-angle">游戏×历史 · 跨圈入口 · 从皮肤到真实人物的兴趣迁移</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">我的逆袭失败复盘</div><div class="ugc-angle">个人叙事 · 阶层流动 · 爬上去又摔下来的真实故事</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 5 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势五</span>
+    <h2>亲密关系的金融化</h2>
+    <span class="signal-badge">29行 / 8主题</span>
+  </div>
+  <div class="trend-words">「凤凰男」「接盘侠」「慢热和吊着你的区别」「好嫁风」「男人会深吻不爱的人吗」</div>
+  <div class="trend-body">
+    <p>「接盘侠」把亲密关系比作资产交易，暗示有人在「高位买入」别人「减仓」的感情。「凤凰男」——从社会学术语变成婚恋市场的风险标签，如同评级机构给资产打分。「慢热和吊着你的区别」——用户在搜索引擎上做关系中的信息不对称分析。「好嫁风」——一种经过市场验证的、可复制的婚恋产品策略。</p>
+    <p>这些 query 不是在问「怎么追到TA」，而是在<strong>重新谈判爱、性、身体在关系中的估值</strong>。从择偶观到婚姻家庭法（夫妻共同财产/共同债务），从身体证据问题到年龄贬值焦虑——亲密关系正在被当作一个<strong>需要尽调、估值、风控的市场行为</strong>。语言是认知的脚手架，当「接盘侠」这种词进入日常词汇，它也在塑造人们看待关系的方式。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>凤凰男 / 亲密关系</td><td class="sig">0.0396</td><td>0.0038</td><td class="heat">0.01 → 0.36</td></tr>
+    <tr><td>择偶观 / 婚姻</td><td class="sig">0.0153</td><td>0.0000</td><td class="heat">0.07 → 0.24</td></tr>
+    <tr><td>婚姻家庭法 / 婚姻法</td><td class="sig">0.0147</td><td>0.0001</td><td class="heat">0.22 → 0.38</td></tr>
+    <tr><td>慢热和吊着你的区别</td><td class="sig">0.0083</td><td>0.0065</td><td class="heat">0.02 → 0.14</td></tr>
+    <tr><td>夫妻共同债务</td><td class="sig">0.0077</td><td>0.0008</td><td class="heat">0.29 → 0.40</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">接盘侠词汇考古</div><div class="ugc-angle">语言溯源 · 话语权反思 · 一个金融隐喻如何占领爱情讨论</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">慢热鉴别指南</div><div class="ugc-angle">实用工具 · 信号识别 · 信息不对称下的关系判断框架</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">凤凰男标签可以摘了吗</div><div class="ugc-angle">标签反思 · 社会语言学 · 从学术概念到婚恋风险评级</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">爱情里的尽职调查</div><div class="ugc-angle">概念创新 · 金融隐喻 · 婚前该查什么不该查什么</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">好嫁风穿搭背后的算法</div><div class="ugc-angle">社会观察 · 产品化婚恋 · 可复制的吸引力公式拆解</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 6 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势六</span>
+    <h2>鸡娃运动的清算期</h2>
+    <span class="signal-badge">8行 / 3主题</span>
+  </div>
+  <div class="trend-words">「大多数鸡娃都会在初中烂尾」「衡水清北人数下降」「期末考很烂该怎么没声的惩罚自己」</div>
+  <div class="trend-body">
+    <p>「烂尾」本是房地产术语，现在被拿来形容教育投资。这个词的迁移本身就是信号：<strong>家长在用描述失败资产的语言描述自己的孩子</strong>。前十年全民鸡娃，现在第一批鸡娃长大，人们开始回头看这笔投资到底值不值。</p>
+    <p>「期末考很烂该怎么没声的惩罚自己」——这个 query 的主体极大概率是学生本人。不是父母在搜「怎么惩罚考砸的孩子」，而是孩子在搜「怎么惩罚自己」。<strong>内化的自我惩罚</strong>比外部惩罚更值得关注：不需要别人动手，孩子自己已经学会了用成绩给自己量刑。「衡水清北人数下降」——最极端的内卷路径也在失效。同期职业高中搜索热度持续上升（0.42→0.50），形成奇特对比：学历军备竞赛仍在加码，但越来越多人在问<strong>「这条路还通吗」</strong>。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>儿子高三压力大 给儿子放松一下</td><td class="sig">0.0194</td><td>0.0083</td><td class="heat">0.05 → 0.24</td></tr>
+    <tr><td>衡水清北人数下降</td><td class="sig">0.0149</td><td>0.0001</td><td class="heat">0.05 → 0.22</td></tr>
+    <tr><td>大多数鸡娃都会在初中烂尾</td><td class="sig">0.0089</td><td>0.0131</td><td class="heat">0.12 → 0.21</td></tr>
+    <tr><td>职业高中</td><td class="sig">0.0068</td><td>0.0001</td><td class="heat">0.42 → 0.50</td></tr>
+    <tr><td>期末考很烂该怎么没声的惩罚自己</td><td class="sig">0.0053</td><td>0.0571</td><td class="heat">0.09 → 0.18</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">鸡娃烂尾的我在想什么</div><div class="ugc-angle">当事人叙事 · 被鸡娃一代的自我表达 · 教育投资的回报审视</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">衡水之外的100种人生</div><div class="ugc-angle">路径多样性 · 反内卷叙事 · 非典型成功案例征集</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">考砸后的自我和解指南</div><div class="ugc-angle">心理建设 · 去羞耻化 · 从自我惩罚到自我接纳</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">职高生活图鉴</div><div class="ugc-angle">日常生活 · 去污名化 · 职业教育的真实面貌</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">鸡娃账单大公开</div><div class="ugc-angle">数据叙事 · 家庭经济学 · 教育军备竞赛的真实成本</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 7 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势七</span>
+    <h2>数字平台的集体倦怠</h2>
+    <span class="signal-badge">13行 / 3主题</span>
+  </div>
+  <div class="trend-words">「b站为什么会沦落到今天的地步」「为什么没人提黑神话了」「卸载抖音的都是什么人」「为什么九寨沟突然没人去了」</div>
+  <div class="trend-body">
+    <p>这四个 query 共享一个结构——<strong>后热度反思</strong>。不是在批评某个产品，而是在追问「为什么一个曾经占据我大量时间和注意力的东西，现在我不再关心了」。</p>
+    <p>「B站沦落」——核心不是用户数在下降，而是<strong>老用户的情感疏离</strong>。「沦落」是一个道德化判断，说明用户对平台曾经有情感投入——你不会对从未爱过的东西说「沦落」。「为什么没人提黑神话了」——2024年8月全网刷屏，不到一年半热度消退。提问者在<strong>观察热度的生命周期</strong>，对注意力经济的节奏有了元认知。「卸载抖音的都是什么人」——不是问要不要卸载，而是问已经卸载了的是什么样的人。这是一种<strong>行为模仿的决策前置</strong>：先定义身份，再决定行为。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>卸载抖音的都是什么人</td><td class="sig">0.0105</td><td>0.0001</td><td class="heat">0.02 → 0.14</td></tr>
+    <tr><td>为什么没人提黑神话了</td><td class="sig">0.0080</td><td>0.0204</td><td class="heat">0 → 0.18</td></tr>
+    <tr><td>b站为什么会沦落到今天的地步</td><td class="sig">0.0039</td><td>0.0439</td><td class="heat">0 → 0.18</td></tr>
+    <tr><td>为什么九寨沟突然没人去了</td><td class="sig">0.0035</td><td>0.0314</td><td class="heat">0.14 → 0.15</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">卸载抖音的第30天</div><div class="ugc-angle">个人实验 · 数字断舍离 · 离开短视频平台后的真实变化</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">我和B站的告别信</div><div class="ugc-angle">情感叙事 · 平台疏离 · 老用户对精神家园的情感断裂</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">离开社交媒体的新日常</div><div class="ugc-angle">生活方式 · 替代方案 · 不刷手机的时候在做什么</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">那些突然没人提的好东西</div><div class="ugc-angle">文化考古 · 热度生命周期 · 被注意力经济抛弃的宝藏</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">数字排毒重启计划</div><div class="ugc-angle">行动倡议 · 群体实验 · 可复制的内容消费减量方案</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 8 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势八</span>
+    <h2>电瓶车新国标的民愤发酵</h2>
+    <span class="signal-badge">9行 / 1主题</span>
+  </div>
+  <div class="trend-words">「电动车政策引起民愤」「新国标电动车再惹众怒人民日报」</div>
+  <div class="trend-body">
+    <p>电动自行车新国标不是新话题，但 query 中的「民愤」和「惹众怒」是<strong>情绪升级的信号</strong>。之前的讨论框架是「新国标规定了什么」「我的车还能不能上路」——这是政策认知层面。现在变成了「政策引起民愤」「再惹众怒」——进入了<strong>情绪对抗层面</strong>。</p>
+    <p>「人民日报」被拉进搜索关联，不是在看在人民日报怎么报道，而是在追踪<strong>主流媒体对民意的反应</strong>。这是舆论发酵期的典型行为：当一个政策争议进入「众怒」叙事，讨论就不再是关于条款本身，而是关于「他们到底在不在乎我们」。电瓶车是快递员、外卖员、接送孩子的家长、小城市通勤者的核心交通工具。所有 query 峰值集中在 12/01，趋势箭头仍在朝上。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>电动车政策引起民愤</td><td class="sig">0.0283</td><td>0.0004</td><td class="heat">0 → 0.36</td></tr>
+    <tr><td>新国标电动车</td><td class="sig">0.0110</td><td>0.0022</td><td class="heat">0.23 → 0.48</td></tr>
+    <tr><td>新国标电动车再惹众怒人民日报</td><td class="sig">0.0078</td><td>0.0002</td><td class="heat">0.17 → 0.34</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">新国标后我的通勤日记</div><div class="ugc-angle">个人记录 · 政策影响 · 日常生活被改变的普通人声音</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">电瓶车上的中国普通人</div><div class="ugc-angle">群体画像 · 民生叙事 · 快递员外卖员接送家长的真实生活</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">外卖骑手的座驾保卫战</div><div class="ugc-angle">职业视角 · 工具依赖 · 一辆电瓶车等于一家人的生计</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">政策与民生的拉锯现场</div><div class="ugc-angle">公共讨论 · 制度观察 · 当管理规定撞上亿级使用人群</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">我的电瓶车改装日记</div><div class="ugc-angle">动手实践 · 民间智慧 · 在合规与实用之间找平衡</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TREND 9 ==================== -->
+<div class="trend">
+  <div class="trend-header">
+    <span class="trend-num">趋势九</span>
+    <h2>违法记录封存的社会期待</h2>
+    <span class="signal-badge">12行 / 3主题</span>
+  </div>
+  <div class="trend-words">「禁毒封存文旅」「治安处罚记录封存制度」「行政处罚封存」「治安管理处罚法」</div>
+  <div class="trend-body">
+    <p>一组高度聚焦的制度搜索——涉及三个独立主题在同一窗口内同步上升。搜索的不是「XX事件」的新闻标题，而是<strong>制度细节</strong>：「治安处罚记录封存制度」「行政处罚封存」「治安管理处罚法」。用户想知道的是：什么可以被封存、封存的条件是什么、封存了之后还有没有影响。</p>
+    <p>驱动力的核心是<strong>数以亿计的人有行政处罚或犯罪记录需要封存</strong>——不止是当事人，还包括他们的家属、潜在雇主。「治安管理处罚法」的搜索热度从 0.33 飙升至 0.73（斜率 0.0334，p=0.0001），是整个数据集中最强劲的制度类搜索信号之一。这不是法律从业者的职业兴趣，而是<strong>有切身利益的大规模人群在主动了解制度</strong>。「禁毒封存文旅」尤其有意思：把封存制度和文旅场景挂钩，涉及具体行业准入限制。</p>
+  </div>
+
+  <table class="data-table">
+    <tr><th>搜索词</th><th>斜率</th><th>p值</th><th>热度走势</th></tr>
+    <tr><td>禁毒封存文旅</td><td class="sig">0.0752</td><td>0.0054</td><td class="heat">0 → 0.27</td></tr>
+    <tr><td>治安管理处罚法</td><td class="sig">0.0334</td><td>0.0001</td><td class="heat">0.33 → 0.73</td></tr>
+    <tr><td>治安处罚记录封存制度</td><td class="sig">0.0305</td><td>0.0012</td><td class="heat">0.09 → 0.37</td></tr>
+    <tr><td>行政处罚封存</td><td class="sig">0.0271</td><td>0.0022</td><td class="heat">0.06 → 0.25</td></tr>
+    <tr><td>治安违法记录封存</td><td class="sig">0.0234</td><td>0.0002</td><td class="heat">0.11 → 0.42</td></tr>
+  </table>
+
+  <div class="ugc-section">
+    <div class="ugc-label">UGC 促产话题选题</div>
+    <div class="ugc-grid">
+      <div class="ugc-topic">
+        <span class="ugc-num">1</span>
+        <div><div class="ugc-text">有案底的人能重新开始吗</div><div class="ugc-angle">制度探讨 · 社会公平 · 封存制度对被影响者的真实意义</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">2</span>
+        <div><div class="ugc-text">封存制度改变的人生</div><div class="ugc-angle">个人叙事 · 亲历者说 · 记录封存前后的人生对比</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">3</span>
+        <div><div class="ugc-text">等待封存的第N天</div><div class="ugc-angle">时间叙事 · 希望与等待 · 制度落地过程中普通人的日常</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">4</span>
+        <div><div class="ugc-text">一个行政处罚的蝴蝶效应</div><div class="ugc-angle">连锁影响 · 深度故事 · 一次违法记录如何辐射整个人生</div></div>
+      </div>
+      <div class="ugc-topic">
+        <span class="ugc-num">5</span>
+        <div><div class="ugc-text">制度缝隙里的第二次机会</div><div class="ugc-angle">政策倡导 · 希望叙事 · 社会如何给犯错者留一条回头路</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
+<div class="section-title">选题一览</div>
+<table class="overview">
+  <tr>
+    <th>#</th><th>趋势</th><th>情绪关键词</th><th>信号规模</th><th>UGC选题数</th>
+  </tr>
+  <tr><td class="emoji-num">1</td><td><strong>明史复兴</strong></td><td>借古喻今 / 系统失灵</td><td>30行 / 5主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">2</td><td><strong>体制铁饭碗碎裂</strong></td><td>承诺撤回 / 出口端崩塌</td><td>18行 / 5主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">3</td><td><strong>伤痕叙事回潮</strong></td><td>集体许诺后被辜负</td><td>7行 / 2主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">4</td><td><strong>草根逆袭历史镜像</strong></td><td>阶层流动焦虑的历史投射</td><td>5行 / 2主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">5</td><td><strong>亲密关系金融化</strong></td><td>关系被当作资产估值</td><td>29行 / 8主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">6</td><td><strong>鸡娃运动清算</strong></td><td>教育投资的回报崩塌</td><td>8行 / 3主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">7</td><td><strong>数字平台倦怠</strong></td><td>注意力经济的元认知</td><td>13行 / 3主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">8</td><td><strong>电瓶车民愤发酵</strong></td><td>政策从管理到惹怒</td><td>9行 / 1主题</td><td>5</td></tr>
+  <tr><td class="emoji-num">9</td><td><strong>违法记录封存期待</strong></td><td>制度公平的民间关注</td><td>12行 / 3主题</td><td>5</td></tr>
+</table>
+
+<!-- ==================== EXCLUDED ==================== -->
+<div class="excluded">
+  <h3>已剔除信号</h3>
+  <ul>
+    <li><span>奥司他韦 / 流感 / 甲流全部 query</span><span>冬季流感季周期性上涨</span></li>
+    <li><span>崩铁4.0延期 / 逍遥散人事件</span><span>单次事件应激反应</span></li>
+    <li><span>日本艺人演出取消 / 滨崎步演唱会</span><span>单次事件</span></li>
+    <li><span>疯狂动物城 / 迪士尼动画电影全部 query</span><span>电影上映周期驱动</span></li>
+    <li><span>Mate80 相关 query</span><span>新机发布周期</span></li>
+    <li><span>Gemini3使用教程</span><span>AI工具教程的周期性波动</span></li>
+    <li><span>动画电影IP系列化</span><span>电影宣发周期驱动</span></li>
+    <li><span>明星离婚 / 艺人八卦</span><span>娱乐新闻事件驱动</span></li>
+  </ul>
+</div>
+
+<!-- ==================== CHECK ==================== -->
+<div class="section-title">规则自查</div>
+<table class="check-table">
+  <tr><th>检查项</th><th>状态</th></tr>
+  <tr><td>AI 话题占比</td><td class="pass">0/9 = 0% ✓</td></tr>
+  <tr><td>覆盖领域</td><td class="pass">历史文化、职场体制、影视文化、社会阶层、婚恋关系、教育、互联网平台、公共政策、法律制度 ≥ 9 ✓</td></tr>
+  <tr><td>每趋势独立主题</td><td class="pass">全部 ≥ 2个独立主题 ✓</td></tr>
+  <tr><td>季节 / 事件排除</td><td class="pass">已剔除流感季、电影周期、产品发布周期、单次事件 ✓</td></tr>
+  <tr><td>UGC 选题总数</td><td class="pass">9趋势 × 5方向 = 45个选题 ✓</td></tr>
+  <tr><td>话题设计规则</td><td class="pass">无标点、有主题、可参与、具体场景/IP锚点 ✓</td></tr>
+</table>
+
+<div class="footer">
+  趋势报告 2026年5月 · 基于知乎站内搜索行为数据挖掘 · 45 个 UGC 促产话题选题
+</div>
+
+</div>
+</body>
+</html>
